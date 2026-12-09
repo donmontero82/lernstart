@@ -1,0 +1,26 @@
+name: Lizenzanfrage (kommerzielle Nutzung)
+description: Anfrage für eine kostenpflichtige Lizenz zur kommerziellen Nutzung von Lernstart
+title: "Lizenzanfrage: "
+labels: ["lizenzanfrage"]
+assignees: ["donmontero82"]
+body:
+  - type: input
+    id: firma
+    attributes:
+      label: Firma oder Name
+    validations:
+      required: true
+  - type: textarea
+    id: zweck
+    attributes:
+      label: Wofür möchten Sie Lernstart nutzen?
+      description: Produkt, Zielgruppe, ungefähre Zahl der Nutzer
+    validations:
+      required: true
+  - type: input
+    id: kontakt
+    attributes:
+      label: Wie erreichen wir Sie?
+      description: E-Mail oder Telefon
+    validations:
+      required: true
