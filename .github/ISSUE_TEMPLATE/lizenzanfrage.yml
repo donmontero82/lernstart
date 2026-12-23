@@ -4,6 +4,10 @@ title: "Lizenzanfrage: "
 labels: ["lizenzanfrage"]
 assignees: ["donmontero82"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        **Alle Angaben in diesem Formular sind öffentlich sichtbar.** Bitte nennen Sie hier keine E-Mail-Adresse, keine Telefonnummer und nichts Vertrauliches. Statt eines Namens genügt Ihr GitHub-Benutzername. Rückfragen sind über Kommentare in diesem Issue möglich.
   - type: input
     id: firma
     attributes:
@@ -15,12 +19,5 @@ body:
     attributes:
       label: Wofür möchten Sie Lernstart nutzen?
       description: Produkt, Zielgruppe, ungefähre Zahl der Nutzer
-    validations:
-      required: true
-  - type: input
-    id: kontakt
-    attributes:
-      label: Wie erreichen wir Sie?
-      description: E-Mail oder Telefon
     validations:
       required: true

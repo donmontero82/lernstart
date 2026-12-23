@@ -986,7 +986,7 @@ function dbFehler(e) {
 }
 window.addEventListener('pagehide', () => { if (speicherTimer) speichern(); });
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { if (speicherTimer) speichern(); }
+  if (document.hidden) { if (speicherTimer) speichern(); elternZu(); }
   else if (db && Date.now() - zuletztAbgleich > 60000) { const d = db; kette = kette.then(() => abgleich(d)); }
 });
 const kopie = x => JSON.parse(JSON.stringify(x));
@@ -2070,7 +2070,7 @@ const spielbar = k => { if (k.bald) return false; try { return (k.liste ? k.list
 
 /* ================= Ansichten ================= */
 let sit = null; // laufende Übung
-function zeigAnsicht(id) { document.querySelectorAll('.ansicht').forEach(s => s.classList.toggle('an', s.id === id)); document.body.dataset.ansicht = id; window.scrollTo(0, 0); }
+function zeigAnsicht(id) { if (id !== 'v-eltern') elternOffen = false; document.querySelectorAll('.ansicht').forEach(s => s.classList.toggle('an', s.id === id)); document.body.dataset.ansicht = id; window.scrollTo(0, 0); }
 function geh(ziel) { if (location.hash.slice(1) === ziel) route(); else location.hash = ziel; }
 document.addEventListener('click', e => { const b = e.target.closest('[data-geh]'); if (b) geh(b.dataset.geh); });
 window.addEventListener('hashchange', route);
@@ -2884,7 +2884,11 @@ SPIEL.trainieren = () => {
 };
 
 /* ================= Eltern ================= */
-let elternOffen = false;
+let elternOffen = false, elternUhr = null;
+/* Das Tor schließt wieder: beim Verlassen (zeigAnsicht), wenn die Seite in den Hintergrund geht und nach fünf Minuten ohne Eingabe */
+function elternZu() { if (elternOffen) { elternOffen = false; zeigEltern(); } }
+function elternWach() { clearTimeout(elternUhr); if (elternOffen) elternUhr = setTimeout(elternZu, 300000); }
+['pointerdown', 'keydown', 'scroll'].forEach(n => document.addEventListener(n, elternWach, { capture: true, passive: true }));
 /* Wochenbrief: was diese Woche gut lief, was geübt wird, typische Fehler und eine Frage für das Gespräch am Abendbrottisch */
 const GESPRAECHE = ['Was war heute schwer, und wie hast du es trotzdem geschafft?', 'Wem hast du diese Woche geholfen?', 'Was möchtest du als Nächstes lernen?',
   'Wann warst du diese Woche mutig?', 'Wofür bist du diese Woche dankbar?', 'Was hast du gelernt, das du mir beibringen kannst?'];
@@ -2905,7 +2909,7 @@ function zeigEltern() {
   if (!elternOffen) {
     const a = zwischen(6, 9), b = zwischen(6, 9);
     $('e-inhalt').innerHTML = `<div class="karte tor"><h2>Nur für Erwachsene</h2><p>Bitte rechnen: ${a} mal ${b}</p><input id="tor-in" inputmode="numeric" autocomplete="off" aria-label="Ergebnis"><button class="knopf" id="tor-ok">Öffnen</button><p class="hinweis" id="tor-msg"></p></div>`;
-    const pruef = () => { if (+$('tor-in').value === a * b) { elternOffen = true; zeigEltern(); } else { $('tor-msg').textContent = 'Das stimmt leider nicht.'; } };
+    const pruef = () => { if (+$('tor-in').value === a * b) { elternOffen = true; elternWach(); zeigEltern(); } else { $('tor-msg').textContent = 'Das stimmt leider nicht.'; } };
     $('tor-ok').onclick = pruef; $('tor-in').addEventListener('keydown', e => { if (e.key === 'Enter') pruef(); });
     return;
   }
