@@ -1,5 +1,5 @@
 {
- "version": "20261209-1212-294c4bcd4e",
+ "version": "20261223-2106-b68422649f",
  "dateien": [
   {
    "pfad": "bilder/aengstlich.jpg",
@@ -2523,7 +2523,7 @@
   },
   {
    "pfad": "index.html",
-   "sha256": "a63834eb6bccf0c20e32556701a7026ddd54395d0faa552afd54c5bb4b83f81b"
+   "sha256": "0e49e3298110798e7cd3c2dc0cefe96b06bdd1d1ff8941c4566ea4db18692ccf"
   },
   {
    "pfad": "inhalte/ausbau.js",
